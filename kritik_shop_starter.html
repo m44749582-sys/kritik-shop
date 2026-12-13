@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>KRITIK SHOP</title>
+  <style>
+    :root{--bg:#101116;--panel:#191b23;--panel2:#222530;--text:#f5f5f7;--muted:#a4a7b2;--accent:#e34e61;--line:#30323d}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#38202a 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{max-width:980px;margin:auto;padding:22px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f06b78,#b72e48);display:grid;place-items:center;font-weight:900}
+    .status{font-size:12px;color:#8ee0a6;border:1px solid #285b3a;background:#14251a;padding:5px 9px;border-radius:30px}
+    .hero{padding:42px 0 26px}.eyebrow{color:#f17b88;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:10px 0 12px;letter-spacing:-1.5px}.hero p{color:var(--muted);max-width:580px;margin:0}
+    .notice{margin:24px 0;background:#241a20;border:1px solid #55303a;border-radius:16px;padding:13px 15px;color:#e7c5ca;font-size:13px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px}.section-head span{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:18px;min-height:220px;display:flex;flex-direction:column}
+    .emoji{font-size:31px}.card h3{margin:12px 0 4px;font-size:18px}.card p{color:var(--muted);font-size:13px;margin:0 0 16px}.price{font-weight:800;margin-top:auto;margin-bottom:12px}
+    button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:white;font-weight:750;font-size:14px;cursor:pointer}button:hover{filter:brightness(1.08)}
+    .secondary{background:var(--panel2);border:1px solid var(--line)}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.info h3{margin:0 0 5px}.info p{color:var(--muted);font-size:13px;margin:0}
+    footer{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;color:#777b87;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    dialog{background:#1b1d25;color:var(--text);border:1px solid var(--line);border-radius:18px;width:min(440px,calc(100% - 28px));padding:22px}
+    dialog::backdrop{background:#000b}.close{float:right;background:transparent;color:var(--muted);font-size:22px;padding:0 5px}
+    label{display:block;font-size:13px;color:var(--muted);margin:13px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#111319;color:var(--text);font:inherit}
+    .hint{font-size:12px;color:var(--muted);margin:12px 0 0}.actions{display:flex;gap:9px;margin-top:16px}.actions button{flex:1}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.card{min-height:0}.bottom{grid-template-columns:1fr}.hero{padding-top:34px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">KS</div><div>KRITIK SHOP</div></div>
+      <div class="status">● МАГАЗИН</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Telegram Store · UZS</div>
+      <h1>Покупки проще.<br>Всё в одном месте.</h1>
+      <p>Telegram Stars, Premium и подарки. Выбери категорию и отправь заявку — мы уточним наличие и итоговую стоимость.</p>
+    </section>
+
+    <div class="notice">Важно: это стартовая версия витрины. Заказы и оплата пока не подключены автоматически. Не отправляй данные банковской карты в чат.</div>
+
+    <div class="section-head"><h2>Каталог</h2><span>Цены в узбекских сумах</span></div>
+    <section class="grid">
+      <article class="card">
+        <div class="emoji">⭐</div><h3>Telegram Stars</h3><p>Звёзды для Telegram. Выбери нужное количество.</p>
+        <div class="price">Цена уточняется</div><button onclick="openOrder('Telegram Stars')">Оставить заявку</button>
+      </article>
+      <article class="card">
+        <div class="emoji">💎</div><h3>Telegram Premium</h3><p>Подписка Telegram Premium. Срок и цена уточняются.</p>
+        <div class="price">Цена уточняется</div><button onclick="openOrder('Telegram Premium')">Оставить заявку</button>
+      </article>
+      <article class="card">
+        <div class="emoji">🎁</div><h3>Telegram Gifts</h3><p>Подарки Telegram. Доступные варианты уточняются.</p>
+        <div class="price">Цена уточняется</div><button onclick="openOrder('Telegram Gifts')">Оставить заявку</button>
+      </article>
+    </section>
+
+    <section class="bottom">
+      <div class="info"><h3>🧾 Как заказать</h3><p>Выбери товар, укажи количество и отправь заявку. Перед оплатой проверь итоговую сумму и условия.</p></div>
+      <div class="info"><h3>🛟 Поддержка</h3><p>По вопросам заказа напиши администратору магазина в Telegram.</p></div>
+    </section>
+
+    <footer><span>© KRITIK SHOP</span><span>Все цены указываются в UZS</span></footer>
+  </main>
+
+  <dialog id="orderDialog">
+    <button class="close" aria-label="Закрыть" onclick="document.getElementById('orderDialog').close()">×</button>
+    <h2 style="margin:0 0 5px">Заявка на заказ</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0">Заполни детали. Пока это демонстрационная форма.</p>
+    <form id="orderForm">
+      <label for="product">Товар</label><input id="product" readonly>
+      <label for="amount">Количество / срок</label><input id="amount" placeholder="Например: 250 Stars или 3 месяца" required>
+      <label for="telegram">Твой Telegram @username</label><input id="telegram" placeholder="@username" required>
+      <label for="comment">Комментарий (необязательно)</label><textarea id="comment" rows="2" placeholder="Дополнительная информация"></textarea>
+      <p class="hint">Не указывай пароль, код входа или данные банковской карты.</p>
+      <div class="actions"><button type="button" class="secondary" onclick="document.getElementById('orderDialog').close()">Отмена</button><button type="submit">Сформировать заявку</button></div>
+    </form>
+    <p id="result" class="hint" aria-live="polite"></p>
+  </dialog>
+  <script>
+    function openOrder(product){document.getElementById('product').value=product;document.getElementById('result').textContent='';document.getElementById('orderDialog').showModal()}
+    document.getElementById('orderForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const text='Заявка KRITIK SHOP%0AТовар: '+encodeURIComponent(document.getElementById('product').value)+'%0AКоличество/срок: '+encodeURIComponent(document.getElementById('amount').value)+'%0ATelegram: '+encodeURIComponent(document.getElementById('telegram').value)+'%0AКомментарий: '+encodeURIComponent(document.getElementById('comment').value);
+      document.getElementById('result').textContent='Заявка подготовлена. Чтобы отправлять её администратору автоматически, нужно указать username магазина и подключить бота.';
+      const blob=new Blob([decodeURIComponent(text.replaceAll('%0A','\n'))],{type:'text/plain;charset=utf-8'});
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kritik-shop-order.txt';a.click();URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>
